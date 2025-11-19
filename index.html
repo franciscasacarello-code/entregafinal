@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bloom Skin - Home</title>
+    <link href="css/style.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  
+   
+   
+   <header class="home-header">
+    <video class="header-video" autoplay muted loop playsinline>
+    <source src="video/video.mp4.mov" type="video/mp4">
+    
+  </video>
+
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="rutinas.html">Rutinas</a></li>
+            <li><a href="impacto.html">Impacto</a></li>
+            <li><a href="guias.html">Guías</a></li>
+            <li><a href="contacto.html">Contacto</a></li> 
+        </ul>
+    </nav>
+</header>
+
+    
+<section class="hero">
+  <h1>Bloom Skin</h1>
+  <p>Cuidado de la piel natural y consciente, en armonía con el planeta.</p>
+  <a href="productos.html" class="boton">Descubrí más</a>
+</section>
+
+
+<section class="beneficios">
+  <h2>Por qué elegir Bloom Skin</h2>
+  <div class="grid">
+    <article>
+  <h3>Ingredientes puros</h3>
+  <p>Fórmulas limpias y seguras que respetan tu piel.</p>
+</article>
+
+<article>
+  <h3>Envases circulares</h3>
+  <p>Materiales reutilizables y compostables para cuidar el planeta.</p>
+</article>
+
+<article>
+  <h3>Rutinas simples</h3>
+  <p>Pasos esenciales y efectivos para una belleza consciente.</p>
+</article>
+
+<article>
+  <h3>Compromiso ambiental</h3>
+  <p>Procesos responsables y transparentes en cada producto.</p>
+</article>
+  </div>
+</section>
+
+<div class="carousel">
+  <div class="carousel-track">
+    <img src="imagenes/mask.jpg" alt="Producto 1">
+    <img src="imagenes/portada1.jpg" alt="Producto 2">
+    <img src="imagenes/portada2.jpg" alt="Producto 3">
+    <img src="imagenes/portada3.jpg" alt="Producto 4">
+    <img src="imagenes/portada4.jpg" alt="Producto 5">
+  </div>
+</div>
+
+<!-- MISIÓN -->
+<section class="mision">
+  <h2>Nuestra misión</h2>
+  <p>
+    <p>
+  En Bloom Skin creemos en un cuidado que nutre tu piel y respeta el planeta.
+  Apostamos por ingredientes claros, envases reutilizables y hábitos diarios
+  que inspiren un consumo ético y sostenible, sin resignar calidad ni bienestar.  
+  Cada producto es una invitación a reconectar con lo natural, a simplificar tu
+  rutina y a elegir conscientemente qué llevás a tu piel y al medio ambiente.  
+  Queremos demostrar que es posible cuidarte y al mismo tiempo cuidar de la
+  tierra que nos rodea, fomentando un estilo de vida más armonioso, responsable
+  y lleno de bienestar.
+</p>
+
+  </p>
+</section>
+
+<!-- 🌿 Momento Consciente -->
+<section class="momento-consciente">
+  <h2 class="titulo-momento">Te regalamos una frase para seguir tu dia</h2>
+
+  <div class="box-frase">
+    <div id="fraseConsciente" class="frase-consciente"></div>
+  </div>
+</section>
+
+
+
+
+    <footer>
+        <p>&copy;2025 Bloom Skin - Instagram: @Bloomskin_plant - Todos los derechos reservados</p>
+    </footer>
+     <script>
+  // 🌿 Carrusel automático tipo cinta
+  window.addEventListener("load", () => {
+    const track = document.querySelector(".carousel-track");
+    const clones = track.innerHTML; // duplicamos las imágenes
+    track.innerHTML += clones; // así se genera un bucle continuo
+  });
+</script>
+<script>
+const frases = [
+  "Respirá profundo 🌿",
+  "Agradecé este instante 🌞",
+  "Pequeñas acciones, grandes cambios ♻️",
+  "La calma también es productiva 🌾",
+  "Cuidar el entorno es cuidarte 💚"
+];
+
+window.addEventListener("DOMContentLoaded", () => {
+  const fraseEl = document.getElementById("fraseConsciente");
+  const randomIndex = Math.floor(Math.random() * frases.length);
+  fraseEl.textContent = frases[randomIndex];
+});
+</script>
+
+
+</body>
+</html>

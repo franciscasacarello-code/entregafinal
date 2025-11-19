@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bloom Skin - Rutinas</title>
+  <link href="css/style.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+  <!-- Header igual al de tu index -->
+  <header class="home-header">
+    <video class="header-video" autoplay muted loop playsinline>
+    <source src="video/video.mp4.mov" type="video/mp4">
+    
+  </video>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="rutinas.html" class="active">Rutinas</a></li>
+        <li><a href="impacto.html">Impacto </a></li>
+        <li><a href="guias.html">Guías</a></li>
+        <li><a href="contacto.html">Contacto</a></li> 
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Buscador de Rutina -->
+  <main class="container">
+    <h1 class="titulo-rutina">Arma tu Rutina Personalizada</h1>
+    <p class="intro">Respondé unas breves preguntas y descubrí tu rutina Bloom Skin</p>
+
+    <section class="step active" data-step="1">
+      <h2>1. ¿Cuál es tu tipo de piel?</h2>
+      <div class="options">
+        <div class="option" data-value="normal">Normal</div>
+        <div class="option" data-value="seca">Seca</div>
+        <div class="option" data-value="mixta">Mixta</div>
+        <div class="option" data-value="grasa">Grasa</div>
+      </div>
+    </section>
+
+    <section class="step" data-step="2">
+      <h2>2. ¿Cuál es tu principal preocupación?</h2>
+      <div class="options">
+        <div class="option" data-value="manchas">Manchas</div>
+        <div class="option" data-value="arrugas">Arrugas</div>
+        <div class="option" data-value="poros">Poros</div>
+        <div class="option" data-value="opacidad">Opacidad</div>
+      </div>
+    </section>
+
+    <section class="step" data-step="3">
+      <h2>3. ¿Qué otro aspecto te gustaría mejorar?</h2>
+      <div class="options">
+        <div class="option" data-value="sensibilidad">Sensibilidad</div>
+        <div class="option" data-value="deshidratacion">Deshidratación</div>
+        <div class="option" data-value="acne">Acné</div>
+        <div class="option" data-value="ninguno">Ninguno</div>
+      </div>
+    </section>
+
+    <section class="step" data-step="4">
+      <h2>Tu rutina recomendada</h2>
+      <p id="resultado">Completá el cuestionario para conocer tu rutina ideal </p>
+    </section>
+
+    <div class="buttons">
+      <button id="btn-prev" disabled>Anterior</button>
+      <button id="btn-next">Siguiente</button>
+    </div>
+  </main>
+
+
+
+<div class="rutina-bloque">
+  <div class="rutina-imagen">
+    <img src="imagenes/piel consciente.png" />
+    <div class="texto-sobre-imagen">
+      <h3>Previene Envejecimiento</h3>
+      <p>. SPF 50+ todos los días</p>
+      <p> . Humecta tu piel</p>
+      <p> . Implementa retinal en tu rutina</p>
+      <p>. Serums,péptidos y antioxidantes</p>
+    </div>
+  </div>
+
+  <div class="rutina-texto">
+    <h3>¿Por qué es importante cuidar la piel?</h3>
+    <p>
+      Cuidar la piel cada día es más que una cuestión estética: es protegerla y mantenerla saludable.
+      Una rutina de skincare limpia, hidrata y equilibra la piel, reforzando su barrera natural frente
+      al sol, la contaminación y el estrés. Con constancia, ayuda a mejorar manchas, sequedad o
+      sensibilidad, logrando una piel más luminosa, firme y llena de vida.
+    </p>
+  </div>
+</div>
+
+<div class="rutina-bloque">
+   <div class="rutina-imagen">
+     <img src="imagenes/imagen.agua.jpg" >
+   </div>
+   <div class="rutina-texto">
+     <h3>El agua: el mejor tratamiento para tu piel</h3>
+     <p>Hidratarse desde adentro es esencial para una piel sana.
+Beber suficiente agua cada día mejora la elasticidad, la regeneración y la textura, haciendo que la piel luzca más luminosa y fresca.
+Además, ayuda a eliminar toxinas, prevenir arrugas y mantener el equilibrio natural del cuerpo y la piel.</p>
+   </div>
+ </div>
+ <div class="video-bloom">
+  <video controls autoplay muted loop>
+    <source src="video/rutine.mp4.mov" type="video/mp4">
+    
+  </video>
+</div>
+
+
+  <footer>
+    <p>&copy;2025 Bloom Skin - Instagram: @Bloomskin_plant - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+  <script>
+
+    const steps = document.querySelectorAll(".step");
+const btnPrev = document.getElementById("btn-prev");
+const btnNext = document.getElementById("btn-next");
+let currentStep = 0;
+const respuestas = {};
+
+function showStep(index) {
+  steps.forEach((step, i) => {
+    step.classList.toggle("active", i === index);
+  });
+  btnPrev.disabled = index === 0;
+  btnNext.textContent = (index === steps.length - 1) ? "Ver resultado" : "Siguiente";
+}
+
+function handleOptionClick(e) {
+  const option = e.target;
+  if (!option.classList.contains("option")) return;
+
+  const parentStep = option.closest(".step");
+  const stepIndex = Number(parentStep.dataset.step) - 1;
+  const value = option.dataset.value;
+
+  parentStep.querySelectorAll(".option").forEach(opt => opt.classList.remove("selected"));
+  option.classList.add("selected");
+  respuestas[`step${stepIndex + 1}`] = value;
+}
+
+btnNext.addEventListener("click", () => {
+  const currentDiv = steps[currentStep];
+
+  if (currentStep < steps.length - 1) {
+    const selected = currentDiv.querySelector(".option.selected");
+    if (!selected) {
+      alert("Por favor seleccioná una opción para continuar.");
+      return;
+    }
+  }
+
+  if (currentStep < steps.length - 1) {
+    currentStep++;
+    showStep(currentStep);
+  } else {
+    mostrarResultado();
+  }
+});
+
+btnPrev.addEventListener("click", () => {
+  if (currentStep > 0) {
+    currentStep--;
+    showStep(currentStep);
+  }
+});
+
+function mostrarResultado() {
+  const resultado = document.getElementById("resultado");
+  const { step1, step2 } = respuestas;
+
+  let rutina = "Tu rutina básica: limpieza + hidratación + protección solar 🌞";
+
+  if (step1 === "seca" && step2 === "arrugas") {
+    rutina = "Limpieza suave + sérum nutritivo + crema antiarrugas rica 🌿";
+  } else if (step1 === "grasa" && step2 === "poros") {
+    rutina = "Limpieza purificante + tónico equilibrante + hidratante ligero 💧";
+  } else if (step1 === "mixta" && step2 === "manchas") {
+    rutina = "Gel limpiador + sérum despigmentante + hidratante luminoso ✨";
+  }
+
+  resultado.textContent = rutina;
+}
+
+document.querySelectorAll(".options").forEach(div => {
+  div.addEventListener("click", handleOptionClick);
+});
+
+showStep(currentStep);
+
+  </script>
+</body>
+</html>

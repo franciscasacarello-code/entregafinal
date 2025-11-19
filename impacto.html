@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Impacto Ambiental - Bloom Skin</title>
+  <link href="css/style.css" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+  
+  <header class="home-header">
+    <video class="header-video" autoplay muted loop playsinline>
+    <source src="video/video.mp4.mov" type="video/mp4">
+  </video>
+
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="rutinas.html">Rutinas</a></li>
+            <li><a href="impacto.html">Impacto</a></li>
+            <li><a href="guias.html">Guías</a></li>
+            <li><a href="contacto.html">Contacto</a></li> 
+        </ul>
+    </nav>
+</header>
+
+  <!-- FRASE PRINCIPAL -->
+  <section class="impacto-intro">
+    <h1>Skincare consciente con el planeta</h1>
+    <p>
+    Cada producto de Bloom Skin nace con un compromiso: cuidar tu piel sin comprometer el futuro de la Tierra. 
+    Creemos que la belleza debe ser limpia, sostenible y respetuosa con el medio ambiente.
+    </p>
+  </section>
+
+<section class="impacto-sustentable">
+  <div class="impacto-contenedor">
+    <h2> Nuestro Contador de Impaco Sustentable</h2>
+    <p>Gracias a quienes eligen Blooskin, ya evitamos:</p>
+    <h3><span id="contador">0</span> envases plásticos 🌍</h3>
+    <p class="mensaje">Cada elección cuenta,para poder ayudar al planeta</p>
+  </div>
+</section>
+
+
+
+
+
+
+ <section class="impacto-bloque">
+    <div class="impacto-imagen">
+      <img src="imagenes/refill.jpg" />
+    </div>
+    <div class="impacto-texto">
+      <h2>Envases que vuelven a florecer con nuestra refill</h2>
+      <p>
+        Nuestros productos permiten refill, para que sigas disfrutando de tus favoritos sin generar más desechos.
+          Cada recarga es una pequeña acción con un gran impacto: menos plástico, menos residuos y más conciencia.
+         Creemos en una belleza circular, donde lo que cuidás de tu piel también cuida del planeta
+      </p>
+    </div>
+  </section>
+
+  
+  <section class="impacto-bloque reverse">
+    <div class="impacto-imagen">
+      <img src="imagenes/consientes.jpg"  />
+    </div>
+    <div class="impacto-texto">
+      <h2>Ingredientes responsables</h2>
+      <p>
+       "Elegimos ingredientes de origen natural, libres de microplásticos y producidos bajo prácticas sostenibles.
+        Nuestra prioridad es que tu rutina sea efectiva y, al mismo tiempo, respete la biodiversidad. Cada fórmula está pensada para cuidar tu piel con suavidad, evitando componentes que dañen los ecosistemas acuáticos y terrestres. Apostamos a una cosmética consciente,
+        donde la eficacia se combina con el respeto por la naturaleza, garantizando que cada producto sea seguro para vos y para el planeta."
+      </p>
+    </div>
+  </section>
+
+  
+  <section class="impacto-final">
+    <h2> Impacto Positivo sin Plásticos</h2>
+    <p> El uso de plásticos en el skincare genera residuos difíciles de reciclar y microplásticos que contaminan los océanos.
+       Adoptar envases biodegradables y fórmulas libres de plásticos ayuda a reducir el impacto ambiental sin comprometer el cuidado de la piel
+       </p>
+    <img src="imagenes/imp.ambiental .jpg" />
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2025 Bloom Skin - Instagram: @Bloomskin_plant - Todos los derechos reservados</p>
+  </footer>
+</body>
+<style>
+#contador {
+  font-size: 2rem;          
+  color: #7aa87a;           
+  transition: transform 0.3s ease, color 0.5s ease;
+}
+
+#contador.animado {
+  transform: scale(1.1);    
+  color: #95c695;           
+}
+</style>
+
+<script>
+const contador = document.getElementById("contador");
+
+let valorActual = 0;
+const incremento = 1;    
+const velocidad = 100;   
+
+const animarContadorInfinito = () => {
+  setInterval(() => {
+    valorActual += incremento;
+    contador.textContent = valorActual.toLocaleString("es-AR");
+
+    
+    contador.classList.add("animado");
+    setTimeout(() => contador.classList.remove("animado"), 200);
+  }, velocidad);
+};
+
+
+window.addEventListener("load", animarContadorInfinito);
+</script>
+
+
+
+</html>

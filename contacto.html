@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bloom Skin - Home</title>
+    <link href="css/style.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+   
+   
+   
+   <header class="home-header">
+    <video class="header-video" autoplay muted loop playsinline>
+    <source src="video/video.mp4.mov" type="video/mp4">
+    
+  </video>
+
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="rutinas.html">Rutinas</a></li>
+            <li><a href="impacto.html">Impacto</a></li>
+            <li><a href="guias.html">Guías</a></li>
+            <li><a href="contacto.html">Contacto</a></li> 
+        </ul>
+    </nav>
+</header>
+
+<section class="contacto-asistente">
+  <div class="chat-box">
+    <div class="chat-header">
+      <h2>¡Hola! Soy tu asistente Bloom Skin. Contanos tus dudas o preguntas a la brevedad tendrás tu respuesta</h2>
+      <p>¿Cómo te podemos ayudar hoy?</p>
+    </div>
+    <div class="chat-body">
+      <div class="step step-1 active">
+        <button class="option" data-step="2" data-value="consulta">Disponibilidad de producto</button>
+        <button class="option" data-step="2" data-value="soporte">Soporte técnico</button>
+        <button class="option" data-step="2" data-value="colaboracion">Consulta Personal </button>
+      </div>
+
+      <div class="step step-2">
+        <p>¡Genial! Ahora dejanos tu mail para responderte:</p>
+        <input type="email" id="user-email" placeholder="Tu correo">
+        <textarea id="user-message" placeholder="Tu mensaje"></textarea>
+        <button id="send-message">Enviar 💌</button>
+      </div>
+
+      <div class="step step-3">
+        <p>¡Gracias por escribirnos! 🌱 Te responderemos en breve , llega a tu mail la respuesta </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="newsletter">
+  <div class="newsletter-container">
+    <h2>📩 ¡Sumate a nuestro newsletter!</h2>
+    <p>Dejanos tus datos y recibí novedades, promociones y contenido exclusivo. Te contactaremos personalmente.</p>
+    <form class="newsletter-form">
+      <input type="text" name="nombre" placeholder="Nombre" required>
+      <input type="tel" name="telefono" placeholder="Teléfono" required>
+      <button type="submit">Suscribirme 📲</button>
+    </form>
+    <p class="confirmation-message">¡Gracias por suscribirte a bloomskin!</p>
+  </div>
+</section>
+
+<section class="contacto-info">
+  <div class="info-item">
+    <strong>📞 Teléfono:</strong> +54 9 11 1234-5678
+  </div>
+  <div class="info-item">
+    <strong> 📧 Correo:</strong> contacto@bloomskin.com
+  </div>
+  <div class="info-item">
+    <strong> 📸 Instagram:</strong> <a href="https://www.instagram.com/bloomskin" target="_blank">@bloomskin</a>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+ <footer>
+        <p>&copy;2025 Bloom Skin - Instagram: @Bloomskin_plant - Todos los derechos reservados</p>
+    </footer>
+     <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const options = document.querySelectorAll('.option');
+    const step2 = document.querySelector('.step-2');
+    const step3 = document.querySelector('.step-3');
+    const step1 = document.querySelector('.step-1');
+    const sendButton = document.getElementById('send-message');
+
+    options.forEach(button => {
+      button.addEventListener('click', () => {
+        step1.classList.remove('active');
+        step2.classList.add('active');
+      });
+    });
+
+    sendButton.addEventListener('click', () => {
+      step2.classList.remove('active');
+      step3.classList.add('active');
+    });
+  });
+</script>
+<script>
+// Mensaje de confirmación al enviar
+const form = document.querySelector('.newsletter-form');
+const confirmation = document.querySelector('.confirmation-message');
+
+confirmation.style.display = 'none'; // Oculto al inicio
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault(); // Evita recargar la página
+  confirmation.style.display = 'block';
+  form.reset();
+});
+</script>
+
+
+</body>
+</html>
